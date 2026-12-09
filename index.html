@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Caça ao Phishing — você cairia nesse golpe?</title>
+  <meta name="description" content="Jogo de conscientização: uma caixa de entrada com golpes e e-mails legítimos misturados. Inspecione remetentes, links e anexos e descubra quais são phishing." />
+  <meta name="theme-color" content="#0c1222" />
+  <link rel="icon" href="icon.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="src/ui/style.css" />
+</head>
+<body>
+  <header class="top">
+    <div class="brand"><img src="icon.svg" alt="" width="34" height="34" /><div><strong>Caça ao Phishing</strong><small>você cairia nesse golpe?</small></div></div>
+    <div class="kpis"><span>📨 <b id="kProg">0/12</b></span><span>⭐ <b id="kScore">0</b></span><span>🔥 <b id="kStreak">0</b></span></div>
+    <nav class="actions">
+      <button class="btn" data-act="tips">💡 Dicas</button>
+      <button class="btn" data-act="new">🔁 Nova rodada</button>
+      <button class="btn ghost" data-act="help">❔ Como jogar</button>
+    </nav>
+  </header>
+  <main class="layout">
+    <aside class="inbox"><div class="ihead"><b>Caixa de entrada</b><span id="unread"></span></div><div id="list"></div></aside>
+    <section class="reader" id="reader"></section>
+  </main>
+  <div class="status" id="status" hidden></div>
+
+  <dialog id="clickDlg" class="dlg"><div class="dbody" id="clickBody"></div></dialog>
+  <dialog id="tipsDlg" class="dlg"><header><h2>💡 Como reconhecer phishing</h2><button class="x" data-close>✕</button></header><div class="dbody" id="tipsBody"></div></dialog>
+  <dialog id="helpDlg" class="dlg"><header><h2>❔ Como jogar</h2><button class="x" data-close>✕</button></header>
+    <div class="dbody">
+      <p>Você é colaborador(a) da <b>Empresa Exemplo</b> (domínio <code>empresaexemplo.com.br</code>). Na sua caixa chegaram 12 e-mails: metade é golpe.</p>
+      <p>Abra cada um e investigue como faria no Outlook:</p>
+      <ul>
+        <li>clique no nome do remetente para ver o endereço completo e o "responder para";</li>
+        <li><b>passe o mouse</b> nos links para ver para onde eles levam, sem clicar;</li>
+        <li>repare no nome dos anexos e no aviso de remetente externo.</li>
+      </ul>
+      <p>Depois decida: <b>🎣 Reportar phishing</b> ou <b>✅ É legítimo</b>.</p>
+      <p>Pontos: +100 por acerto (mais bônus de sequência), −100 se um golpe passar, −40 por falso alarme e <b>−50 se clicar num link ou abrir um anexo de golpe</b>.</p>
+      <p>Todas as empresas e marcas do jogo são fictícias.</p>
+    </div>
+  </dialog>
+  <dialog id="endDlg" class="dlg"><header><h2>📋 Resultado</h2><button class="x" data-close>✕</button></header><div class="dbody" id="endBody"></div></dialog>
+  <div class="cert" id="cert"></div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script type="module" src="src/ui/app.js"></script>
+</body>
+</html>

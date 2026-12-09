@@ -1,0 +1,11 @@
+{
+  "name": "caca-ao-phishing",
+  "version": "1.0.0",
+  "description": "Jogo de conscientização contra phishing: uma caixa de entrada simulada com golpes e e-mails legítimos, links para inspecionar, pistas explicadas e certificado. Zero dependências.",
+  "type": "module",
+  "private": true,
+  "license": "MIT",
+  "scripts": { "start": "node scripts/serve.js", "test": "node --test" },
+  "engines": { "node": ">=18" },
+  "keywords": ["phishing", "seguranca", "conscientizacao", "treinamento", "jogo", "ti"]
+}
